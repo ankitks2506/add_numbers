@@ -26,4 +26,16 @@ void main(){
   test('supports custom delimiters', () {
     expect(addNumbers.add('//;1;2'), equals(3));
   });
+
+  test('throws an exception when negative numbers are given', () {
+    expect(() => addNumbers.add('1,-2,3,-4'), throwsA(isA<Exception>()));
+  });
+
+  test('includes all negative numbers in the exception message', () {
+    try {
+      addNumbers.add('1,-2,3,-4');
+    } catch (e) {
+      expect(e.toString(), contains('-2,-4'));
+    }
+  });
 }

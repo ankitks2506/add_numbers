@@ -14,8 +14,6 @@ class AddNumbers{
       numbers = numbers.substring(match.end); // Extract the numbers part
     }
 
-    print("Using delimiter: '$delimiter'"); // Debugging log
-    print("Numbers after delimiter extraction: $numbers"); // Debugging log
 
     // Split numbers using the specified delimiter and new lines
     List<int> numList = numbers
@@ -26,6 +24,11 @@ class AddNumbers{
 
     print("Parsed numbers list: $numList"); // Debugging log
 
+    // Filter out negative numbers
+    List<int> negatives = numList.where((n) => n < 0).toList();
+    if (negatives.isNotEmpty) {
+      throw Exception('Negative numbers are not allowed : ${negatives.join(',')}');
+    }
 
     return numList.fold(0, (a, b) => a + b);
   }
