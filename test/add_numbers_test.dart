@@ -15,4 +15,15 @@ void main(){
     expect(addNumbers.add('1,2'), equals(3));
   });
 
+  test('handles new line as a delimiter', () {
+    expect(addNumbers.add('1\n2,3'), equals(6));
+  });
+
+  test('supports custom delimiters', () {
+    expect(addNumbers.add('//;\n1;2'), equals(3));
+  });
+
+  test('supports custom delimiters', () {
+    expect(addNumbers.add('//;1;2'), equals(3));
+  });
 }
