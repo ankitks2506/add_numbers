@@ -1,7 +1,11 @@
 import 'dart:io';
 
 class AddNumbers{
+
+  int _callCount = 0; // Counter to track the number of times add() is called
+
   int add(String numbers){
+    _callCount++; // Increment call count each time add() is invoked
     if (numbers.isEmpty) return 0;
 
     String delimiter = ','; // Default delimiter is a comma
@@ -32,6 +36,10 @@ class AddNumbers{
 
     return numList.fold(0, (a, b) => a + b);
   }
+
+  int getCalledCount() {
+    return _callCount;
+  }
 }
 
 void main() {
@@ -42,6 +50,7 @@ void main() {
   try {
     int sum = calculator.add(input); //Followed proper naming conventions
     print("Sum: $sum"); // Calculate and print sum
+    print("Add() called ${calculator.getCalledCount()} times.");
   } catch (e) {
     print(e); // Print error message if exception occurs
   }
