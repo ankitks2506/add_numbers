@@ -50,4 +50,12 @@ void main(){
   test('Supports any length delimiter without brackets', () {
     expect(addNumbers.add("//***\n1***2***3"), equals(6));
   });
+
+  test('Supports multiple delimiter with brackets', () {
+    expect(addNumbers.add("//[*][%]\n1*2%3"), equals(6));
+  });
+
+  test('Supports multiple delimiters of any length with brackets', () {
+    expect(addNumbers.add("//[***][%]\n1***2%3"), equals(6));
+  });
 }

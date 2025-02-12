@@ -18,6 +18,7 @@ class AddNumbers{
       numbers = numbers.substring(match.end); // Extract the numbers part
     }
 
+    print("NUMBERS: $numbers");
 
     // Split numbers using the specified delimiter and new lines
     List<int> numList = numbers
