@@ -24,6 +24,7 @@ class AddNumbers{
         .split(RegExp('[${RegExp.escape(delimiter)}\n]'))
         .where((e) => e.isNotEmpty) // Ensure we don't parse empty strings
         .map((e) => int.parse(e)) // Convert to integers
+        .where((n) => n <= 1000) // Ignore numbers greater than 1000
         .toList();
 
     print("Parsed numbers list: $numList"); // Debugging log

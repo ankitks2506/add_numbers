@@ -38,4 +38,16 @@ void main(){
       expect(e.toString(), contains('-2,-4'));
     }
   });
+
+  test('Ignores numbers greater than 1000', () {
+    expect(addNumbers.add("2,1001"), equals(2));
+  });
+
+  test('Supports any length delimiter with brackets', () {
+    expect(addNumbers.add("//[***]\n1***2***3"), equals(6));
+  });
+
+  test('Supports any length delimiter without brackets', () {
+    expect(addNumbers.add("//***\n1***2***3"), equals(6));
+  });
 }
