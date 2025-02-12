@@ -6,4 +6,10 @@ void main(){
   test('returns 0 for an empty string', () {
     expect(addNumbers.add(''), equals(0));
   });
+
+  test('returns the number itself if one number is provided', () {
+    expect(addNumbers.add('1'), equals(1));
+  });
+
+
 }
