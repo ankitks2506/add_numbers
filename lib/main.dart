@@ -40,8 +40,8 @@ void main() {
   String? input = stdin.readLineSync() ?? ""; // Read user input
 
   try {
-    int x = calculator.add(input);
-    print("Sum: $x"); // Calculate and print sum
+    int sum = calculator.add(input); //Followed proper naming conventions
+    print("Sum: $sum"); // Calculate and print sum
   } catch (e) {
     print(e); // Print error message if exception occurs
   }
