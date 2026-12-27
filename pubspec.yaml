@@ -1,15 +1,11 @@
 name: add_numbers
-description: A sample command-line application.
+description: A string calculator in Dart with custom delimiters.
 version: 1.0.0
-# repository: https://github.com/my_org/my_repo
+publish_to: none
 
 environment:
   sdk: ^3.6.0
 
-# Add regular dependencies here.
-dependencies:
-  test: ^1.25.15
-  # path: ^1.8.0
-
 dev_dependencies:
   lints: ^5.0.0
+  test: ^1.25.15
